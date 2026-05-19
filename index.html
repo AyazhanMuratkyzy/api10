@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        background-color: rgb(47, 17, 53);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 400px;
+        height: 400px;
+        background-color: rgba(112, 33, 130, 0.699);
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        color: white;
+    }
+
+    .results {
+        width: 300px;
+        height: 50px;
+        background-color: rgb(47, 17, 53);
+        border-radius: 10px;
+    }
+
+    input {
+        width: 300px;
+        height: 40px;
+        border: none;
+        border-radius: 10px;
+        background-color: rgba(112, 33, 130, 0.699);
+        color: white;
+    }
+
+    button {
+        width: 100px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid rgb(47, 17, 53);
+        background-color: rgba(112, 33, 130, 0.699);
+        color: white;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <input type="text" placeholder="Enter country">
+        <div class="results"></div>
+        <button>get</button>
+    </div>
+    <script>
+        const input = document.querySelector("input");
+        const btn = document.querySelector("button");
+        const results = document.querySelector(".results");
+
+        async function getUniversity() {
+            const country = input.value;
+            const url = `http://universities.hipolabs.com/search?country=${country}`;
+
+            const response = await fetch(url);
+            const data = await response.json();
+
+            results.innerText = data[0].name;
+        }
+
+        btn.addEventListener("click", getUniversity);
+    </script>
+</body>
+
+</html>
